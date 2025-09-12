@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Esquema.css">
+
+</head>
+<body>
+    <header style="background:#ff0000f9; padding: 20px 0; text-align:center;">
+    <h1 style ="margin:0; font-family:Arial,sans-serif; font-size:2.5em; letter-spacing:2px;">
+        <img src="Imagenes/Logo.png" alt="Logo" style="height: 200px; vertical-align:middle; margin-right:10px;">
+    </h1>
+    <h2 style="color:#fff; margin-top:20px; font-family:Arial,sans-serif; font-size:2em; text-align:center;">Cristian_Vera_07</h2>
+    <nav style="margin-top:30px;">
+        <a href="#inicio" style="color:#fff; margin:0 20px; font-size:1.2em; text-decoration:none;">Inicio</a>
+        <a href="#sobremi" style="color:#fff; margin:0 20px; font-size:1.2em; text-decoration:none;">Sobre mí</a>
+        <a href="#portafolio" style="color:#fff; margin:0 20px; font-size:1.2em; text-decoration:none;">Portafolio</a>
+        <a href="#contacto" style="color:#fff; margin:0 20px; font-size:1.2em; text-decoration:none;">Contacto</a>
+    </nav>
+</header>
+<section id="sobremi" style="max-width:700px;margin:40px auto;padding:30px;background:#fff3f3;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.07);font-family:Arial,sans-serif;">
+    <h2 style="color:#ff0000f9;text-align:center;">Sobre mí</h2>
+    <p style="font-size:1.1em;text-align:center;">Soy un desarrollador web apasionado por la tecnología y la creatividad. Me gusta crear soluciones digitales que sean útiles y atractivas para los usuarios.</p>
+    <ul style="list-style:square inside;max-width:400px;margin:20px auto 0 auto;font-size:1.1em;">
+        <li>Empatía</li>
+        <li>Liderazgo</li>
+        <li>Resolución de problemas</li>
+    </ul>
+</section>
+<section id="portafolio" style="max-width:900px;margin:40px auto;padding:30px;background:#f3f7ff;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.07);font-family:Arial,sans-serif;display:none;">
+    <h2 style="color:#007bff;text-align:center;">Portafolio</h2>
+    <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;">
+        <div style="flex:1;min-width:200px;text-align:center;">
+            <img src="Imagenes/P3.jpg" alt="Proyecto 1" style="width:100%;max-width:250px;border-radius:8px;box-shadow:0 2px 8px #ccc;">
+            <p>Proyecto 1</p>
+        </div>
+        <div style="flex:1;min-width:200px;text-align:center;">
+            <img src="Imagenes/P2.jpg" alt="Proyecto 2" style="width:100%;max-width:250px;border-radius:8px;box-shadow:0 2px 8px #ccc;">
+            <p>Proyecto 2</p>
+        </div>
+        <div style="flex:1;min-width:200px;text-align:center;">
+            <img src="Imagenes/P1.jpg" alt="Proyecto 3" style="width:100%;max-width:250px;border-radius:8px;box-shadow:0 2px 8px #ccc;">
+            <p>Proyecto 3</p>
+        </div>
+    </div>
+</section>
+<section id="contacto" style="max-width:700px;margin:40px auto;padding:30px;background:#f3fff3;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.07);font-family:Arial,sans-serif;display:none;">
+    <h2 style="color:#28a745;text-align:center;">Contacto</h2>
+    <ul style="list-style:none;padding:0;font-size:1.1em;max-width:400px;margin:30px auto 0 auto;">
+        <li style="margin-bottom:18px;display:flex;align-items:center;gap:8px;">
+            <strong>Celular:</strong>
+            <a href="https://wa.me/573224416133" target="_blank" style="color:#25d366;text-decoration:none;display:flex;align-items:center;gap:5px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="height:24px;width:24px;vertical-align:middle;"> +57 3224416133
+            </a>
+        </li>
+        <li style="margin-bottom:18px;">
+            <strong>Email:</strong> <a href=" " style="color:#007bff;text-decoration:none;">veracristian944@gamil.com</a>
+        </li>
+        <li>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.787053503658!2d-74.03923262526038!3d4.806587695168838!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f86221b3362cb%3A0x7f763d4a8c610b65!2sMultiparque%20Parque%20de%20Diversiones!5e0!3m2!1ses!2sco!4v1757296796019!5m2!1ses!2sco" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </ul>
+</section>
+<script>
+// Navegación dinámica: muestra solo la sección seleccionada
+const secciones = ['inicio', 'sobremi', 'portafolio', 'contacto'];
+function mostrarSeccion(id) {
+    secciones.forEach(sec => {
+        const el = document.getElementById(sec);
+        if (el) el.style.display = (sec === id) ? 'block' : 'none';
+    });
+}
+// Asigna eventos a los enlaces del nav
+window.onload = function() {
+    // Oculta todas las secciones menos la de inicio
+    mostrarSeccion('inicio');
+    document.querySelectorAll('nav a').forEach(enlace => {
+        enlace.addEventListener('click', function(e) {
+            e.preventDefault();
+            const id = this.getAttribute('href').replace('#','');
+            mostrarSeccion(id);
+        });
+    });
+};
+</script>
+</body>
+</html>
